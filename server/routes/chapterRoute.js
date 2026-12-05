@@ -1,4 +1,6 @@
 const protect = require("../middleware/authMiddleware");
+const optionalAuth = require("../middleware/optionalAuth");
+
 const {
   createChapter,
   getChaptersByStory,
@@ -9,8 +11,8 @@ const {
 const router = require("express").Router();
 
 router.post("/", protect, createChapter);
-router.get("/story/:storyId", getChaptersByStory);
-router.get("/:chapterId", getChapterById);
+router.get("/story/:storyId", optionalAuth, getChaptersByStory);
+router.get("/:chapterId", optionalAuth, getChapterById);
 router.patch("/:chapterId", protect, updateChapter);
 router.delete("/:chapterId", protect, deleteChapter);
 

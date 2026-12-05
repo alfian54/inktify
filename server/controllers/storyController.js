@@ -81,6 +81,46 @@ const getStories = async (req, res) => {
   }
 };
 
+const getMyStories = async (req, res) => {
+  try {
+    const stories = await Story.find({ authorId: req.user._id })
+      .sort("-updatedAt")
+      .lean()
+      .populate("authorId", "username avatarUrl");
+
+    const counts = await Chapter.aggregate([
+      { $match: { storyId: { $in: stories.map((s) => s._id) } } },
+      {
+        $group: {
+          _id: "$storyId",
+          published: {
+            $sum: { $cond: [{ $eq: ["$status", "published"] }, 1, 0] },
+          },
+          drafts: {
+            $sum: { $cond: [{ $eq: ["$status", "draft"] }, 1, 0] },
+          },
+        },
+      },
+    ]);
+
+    const countMap = {};
+    counts.forEach((c) => {
+      countMap[c._id.toString()] = c;
+    });
+
+    const result = stories.map((s) => ({
+      ...s,
+      chapterCount: countMap[s._id.toString()]?.published || 0,
+      draftCount: countMap[s._id.toString()]?.drafts || 0,
+    }));
+
+    res.status(200).json(result);
+  } catch (error) {
+    console.error("getMyStories error:", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+};
+
 const getStoryBySlug = async (req, res) => {
   try {
     const { slug } = req.params;
@@ -90,6 +130,11 @@ const getStoryBySlug = async (req, res) => {
       "username avatarUrl",
     );
     if (!story) {
+      return res.status(404).json({ message: "Story not found" });
+    }
+    // populated, so the author's id is at authorId._id
+    const isOwner = req.user && story.authorId._id.toString() === req.user.id;
+    if (story.status === "draft" && !isOwner) {
       return res.status(404).json({ message: "Story not found" });
     }
     res.status(200).json(story);
@@ -146,6 +191,7 @@ module.exports = {
   createStory,
   getStories,
   getStoryBySlug,
+  getMyStories,
   updateStory,
   deleteStory,
 };

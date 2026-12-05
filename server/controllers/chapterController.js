@@ -35,7 +35,14 @@ const getChaptersByStory = async (req, res) => {
     if (!story) {
       return res.status(404).json({ message: "Story not found" });
     }
-    const chapters = await Chapter.find({ storyId, status: "published" })
+    // not populated here, so authorId is the id itself
+    const isOwner = req.user && story.authorId.toString() === req.user.id;
+    if (story.status === "draft" && !isOwner) {
+      return res.status(404).json({ message: "Story not found" });
+    }
+
+    const filter = isOwner ? { storyId } : { storyId, status: "published" };
+    const chapters = await Chapter.find(filter)
       .select("-content")
       .sort("order");
     res.status(200).json(chapters);
@@ -51,6 +58,18 @@ const getChapterById = async (req, res) => {
     if (!chapter) {
       return res.status(404).json({ message: "Chapter not found" });
     }
+    const story = await Story.findById(chapter.storyId);
+    const isOwner =
+      req.user && story && story.authorId.toString() === req.user.id;
+
+    // the public sees only published chapters of non-draft stories
+    if (
+      !isOwner &&
+      (chapter.status !== "published" || !story || story.status === "draft")
+    ) {
+      return res.status(404).json({ message: "Chapter not found" });
+    }
+
     res.status(200).json(chapter);
   } catch (error) {
     res.status(500).json({ message: "Internal server error" });
