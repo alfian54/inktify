@@ -1,11 +1,6 @@
 import Link from "next/link";
+import { statusStyles } from "@/lib/styles";
 import type { Story } from "@/lib/types";
-
-const statusStyles: Record<Story["status"], string> = {
-  ongoing: "bg-green-50 text-green-700",
-  completed: "bg-sand text-ink/70",
-  draft: "bg-sand text-ink/70",
-};
 
 export default function StoryCard({ story }: { story: Story }) {
   const chapterLabel = story.chapterCount === 1 ? "Chapter" : "Chapters";

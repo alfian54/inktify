@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import { api } from "@/lib/api";
 import type { StoryDetail, Chapter } from "@/lib/types";
-import type { Story } from "@/lib/types";
-import Link from "next/dist/client/link";
+import { statusStyles } from "@/lib/styles";
+import Link from "next/link";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -13,12 +13,6 @@ async function getStory(slug: string) {
     notFound();
   }
 }
-
-const statusStyles: Record<Story["status"], string> = {
-  ongoing: "bg-green-50 text-green-700",
-  completed: "bg-sand text-ink/70",
-  draft: "bg-sand text-ink/70",
-};
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-US", {
