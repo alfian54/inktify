@@ -11,6 +11,8 @@ export type Story = {
 
 export type ChapterWithContent = Chapter & { content: string };
 
+export type MyStory = Story & { draftCount: number };
+
 export type StoryDetail = Omit<Story, "chapterCount">;
 
 export type Chapter = {
