@@ -4,15 +4,7 @@ import { useEffect, useState } from "react";
 import StoryCard from "@/components/StoryCard";
 import { api } from "@/lib/api";
 import type { Story } from "@/lib/types";
-
-const GENRES = [
-  { label: "All", value: "" },
-  { label: "Fantasy", value: "fantasy" },
-  { label: "Sci-Fi", value: "sci-fi" },
-  { label: "LitRPG", value: "litrpg" },
-  { label: "Romance", value: "romance" },
-  { label: "Mystery", value: "mystery" },
-];
+import { GENRES } from "@/lib/genres";
 
 export default function Home() {
   const [stories, setStories] = useState<Story[]>([]);
@@ -22,6 +14,7 @@ export default function Home() {
   const [genre, setGenre] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const FILTERS = [{ label: "All", value: "" }, ...GENRES];
 
   const makeKey = (search: string, genre: string) => `${search}|${genre}`;
   const refreshing =
@@ -70,7 +63,7 @@ export default function Home() {
           className="w-full max-w-xl rounded-full border border-line bg-white px-5 py-2 focus:outline-none focus:ring-2 focus:ring-accent"
         />
         <div className="flex flex-wrap justify-center gap-2">
-          {GENRES.map((g) => (
+          {FILTERS.map((g) => (
             <button
               key={g.label}
               type="button"

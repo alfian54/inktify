@@ -24,3 +24,10 @@ export type Chapter = {
   publishedAt: string | null;
   createdAt: string;
 };
+
+export type StoryInput = {
+  title: string;
+  description: string;
+  genre: string;
+  status: Story["status"];
+};
