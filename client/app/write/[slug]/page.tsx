@@ -5,14 +5,9 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useAuth } from "@/context/authContext";
 import { api } from "@/lib/api";
-import { statusStyles } from "@/lib/styles";
+import { chapterStatusStyles, statusStyles } from "@/lib/styles";
 import StoryForm from "@/components/StoryForm";
 import type { Chapter, StoryDetail, StoryInput } from "@/lib/types";
-
-const chapterStatusStyles = {
-  published: "bg-green-50 text-green-700",
-  draft: statusStyles.draft,
-};
 
 export default function EditStoryPage() {
   const { slug } = useParams<{ slug: string }>();
