@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useAuth } from "@/context/authContext";
 import { api } from "@/lib/api";
-import { chapterStatusStyles, statusStyles } from "@/lib/styles";
+import { chapterStatusStyles } from "@/lib/styles";
 import StoryForm from "@/components/StoryForm";
 import type { Chapter, StoryDetail, StoryInput } from "@/lib/types";
 

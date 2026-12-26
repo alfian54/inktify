@@ -31,3 +31,9 @@ export type StoryInput = {
   genre: string;
   status: Story["status"];
 };
+
+export type ChapterInput = {
+  title: string;
+  content: string;
+  status: Chapter["status"];
+};
