@@ -25,7 +25,10 @@ if (!jwtSecret) {
   throw new Error("JWT_SECRET is not defined in server/.env");
 }
 
-mongoose.connect(mongoURI);
+mongoose.connect(mongoURI).catch((error) => {
+  console.error("Error connecting to MongoDB:", error);
+  process.exit(1);
+});
 
 const db = mongoose.connection;
 db.on("error", console.error.bind(console, "MongoDB connection error:"));
@@ -43,6 +46,11 @@ app.use("/api/auth", authRoute);
 app.use("/api/story", storyRoute);
 app.use("/api/chapter", chapterRoute);
 
+app.get("/api/health", (req, res) => {
+  const dbUp = mongoose.connection.readyState === 1;
+  res.status(dbUp ? 200 : 503).json({ status: dbUp ? "ok" : "db unavailable" });
+});
+
 app.use((req, res) => {
   res.status(404).json({ message: "Not found" });
 });
@@ -50,11 +58,6 @@ app.use((req, res) => {
 app.use((err, req, res, next) => {
   console.error("Unhandled error:", err);
   res.status(err.status || 500).json({ message: "Internal server error" });
-});
-
-app.get("/api/health", (req, res) => {
-  const dbUp = mongoose.connection.readyState === 1;
-  res.status(dbUp ? 200 : 503).json({ status: dbUp ? "ok" : "db unavailable" });
 });
 
 app.listen(port, () => {
