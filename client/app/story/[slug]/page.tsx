@@ -61,9 +61,10 @@ export default async function StoryPage({ params }: Props) {
       {chapters.length > 0 && (
         <Link
           href={`/story/${slug}/chapter/${chapters[0]._id}`}
-          className="mt-6 inline-block rounded-lg bg-brand px-5 py-2 text-white hover:opacity-90"
+          className="relative mt-6 inline-block rounded-lg bg-brand px-5 py-2 text-white hover:opacity-90"
         >
           Start reading
+          <LinkPending className="rounded-lg" />
         </Link>
       )}
 

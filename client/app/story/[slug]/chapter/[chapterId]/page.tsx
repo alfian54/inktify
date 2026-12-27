@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { api } from "@/lib/api";
 import type { Chapter, ChapterWithContent, StoryDetail } from "@/lib/types";
+import LinkPending from "@/components/LinkPending";
 
 type Props = { params: Promise<{ slug: string; chapterId: string }> };
 
@@ -72,9 +73,10 @@ export default async function ReaderPage({ params }: Props) {
         {prev ? (
           <Link
             href={`/story/${slug}/chapter/${prev._id}`}
-            className="rounded-lg border border-line bg-white px-4 py-2 text-sm text-ink hover:bg-sand"
+            className="relative rounded-lg border border-line bg-white px-4 py-2 text-sm text-ink hover:bg-sand"
           >
             ← Previous
+            <LinkPending className="rounded-lg" />
           </Link>
         ) : (
           <span />
@@ -82,9 +84,10 @@ export default async function ReaderPage({ params }: Props) {
         {next ? (
           <Link
             href={`/story/${slug}/chapter/${next._id}`}
-            className="rounded-lg bg-brand px-4 py-2 text-sm text-white hover:opacity-90"
+            className="relative rounded-lg bg-brand px-4 py-2 text-sm text-white hover:opacity-90"
           >
             Next chapter →
+            <LinkPending className="rounded-lg" />
           </Link>
         ) : (
           <Link
