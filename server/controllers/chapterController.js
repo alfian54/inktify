@@ -5,6 +5,7 @@ const sanitizeContent = require("../utils/sanitizeContent");
 const createChapter = async (req, res) => {
   try {
     const { storyId, title, content, status } = req.body;
+
     const story = await Story.findById(storyId);
     if (!story) {
       return res.status(404).json({ message: "Story not found" });
@@ -12,18 +13,21 @@ const createChapter = async (req, res) => {
     if (story.authorId.toString() !== req.user.id) {
       return res.status(403).json({ message: "Unauthorized" });
     }
-
-    const count = await Chapter.countDocuments({ storyId });
+    const last = await Chapter.findOne({ storyId })
+      .sort("-order")
+      .select("order");
+    const order = (last?.order ?? 0) + 1;
     const chapter = new Chapter({
       storyId,
       title,
       content: sanitizeContent(content),
-      order: count + 1,
+      order: order,
       status,
     });
     await chapter.save();
     res.status(201).json(chapter);
   } catch (error) {
+    console.error("createChapter error:", error);
     res.status(400).json({ message: error.message });
   }
 };
@@ -47,6 +51,7 @@ const getChaptersByStory = async (req, res) => {
       .sort("order");
     res.status(200).json(chapters);
   } catch (error) {
+    console.error("getChaptersByStory error:", error);
     res.status(500).json({ message: "Internal server error" });
   }
 };
@@ -72,6 +77,7 @@ const getChapterById = async (req, res) => {
 
     res.status(200).json(chapter);
   } catch (error) {
+    console.error("getChapterById error:", error);
     res.status(500).json({ message: "Internal server error" });
   }
 };
@@ -99,6 +105,7 @@ const updateChapter = async (req, res) => {
     await chapter.save();
     res.status(200).json(chapter);
   } catch (error) {
+    console.error("updateChapter error:", error);
     res.status(500).json({ message: "Internal server error" });
   }
 };
@@ -117,6 +124,7 @@ const deleteChapter = async (req, res) => {
     await chapter.deleteOne();
     res.status(200).json({ message: "Chapter deleted successfully" });
   } catch (error) {
+    console.error("deleteChapter error:", error);
     res.status(500).json({ message: "Internal server error" });
   }
 };

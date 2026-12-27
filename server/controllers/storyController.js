@@ -19,6 +19,7 @@ const createStory = async (req, res) => {
     await story.save();
     res.status(201).json(story);
   } catch (error) {
+    console.error("createStory error:", error);
     res.status(400).json({ message: error.message });
   }
 };
@@ -54,7 +55,6 @@ const getStories = async (req, res) => {
       .lean()
       .populate("authorId", "username avatarUrl");
 
-    // NEW: count published chapters for all these stories in one query
     const counts = await Chapter.aggregate([
       {
         $match: {
@@ -75,8 +75,9 @@ const getStories = async (req, res) => {
       chapterCount: countMap[s._id.toString()] || 0,
     }));
 
-    res.status(200).json(result); // CHANGED: send `result`, not `stories`
+    res.status(200).json(result);
   } catch (error) {
+    console.error("getStories error:", error);
     return res.status(500).json({ message: "Internal server error" });
   }
 };
@@ -132,13 +133,13 @@ const getStoryBySlug = async (req, res) => {
     if (!story) {
       return res.status(404).json({ message: "Story not found" });
     }
-    // populated, so the author's id is at authorId._id
     const isOwner = req.user && story.authorId._id.toString() === req.user.id;
     if (story.status === "draft" && !isOwner) {
       return res.status(404).json({ message: "Story not found" });
     }
     res.status(200).json(story);
   } catch (error) {
+    console.error("getStoryBySlug error:", error);
     return res.status(500).json({ message: "Internal server error" });
   }
 };
@@ -165,6 +166,7 @@ const updateStory = async (req, res) => {
     const populated = await story.populate("authorId", "username avatarUrl");
     res.status(200).json(populated);
   } catch (error) {
+    console.error("updateStory error:", error);
     return res.status(500).json({ message: "Internal server error" });
   }
 };
@@ -183,6 +185,7 @@ const deleteStory = async (req, res) => {
     await Story.findOneAndDelete({ slug });
     res.status(200).json({ message: "Story deleted successfully" });
   } catch (error) {
+    console.error("deleteStory error:", error);
     return res.status(500).json({ message: "Internal server error" });
   }
 };
