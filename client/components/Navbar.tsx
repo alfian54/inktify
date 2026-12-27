@@ -8,9 +8,12 @@ export default function Navbar() {
 
   return (
     <nav className="border-b border-line bg-white">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <div className="flex items-center gap-8">
-          <Link href="/" className="font-serif text-2xl font-bold text-brand">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 py-4">
+        <div className="flex items-center gap-4 sm:gap-8">
+          <Link
+            href="/"
+            className="font-serif text-xl sm:text-2xl font-bold text-brand"
+          >
             Inktify
           </Link>
           <Link
@@ -27,13 +30,13 @@ export default function Navbar() {
           </Link>
         </div>
 
-        <div className="flex items-center gap-4 text-sm">
+        <div className="flex items-center shrink-0 gap-3 sm:gap-4 text-sm">
           {loading ? null : user ? (
             <>
-              <span className="text-ink">{user.username}</span>
+              <span className="hidden text-ink sm:inline">{user.username}</span>
               <button
                 onClick={logout}
-                className="rounded-full border border-line px-4 py-1.5 font-medium text-ink hover:bg-sand"
+                className="rounded-full whitespace-nowrap border border-line px-3 sm:px-4 py-1.5 font-medium text-ink hover:bg-sand"
               >
                 Log out
               </button>
@@ -41,7 +44,7 @@ export default function Navbar() {
           ) : (
             <Link
               href="/login"
-              className="rounded-full border border-line px-4 py-1.5 font-medium text-ink hover:bg-sand"
+              className="rounded-full whitespace-nowrap border border-line px-3 sm:px-4 py-1.5 font-medium text-ink hover:bg-sand"
             >
               Sign In
             </Link>

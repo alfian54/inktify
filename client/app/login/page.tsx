@@ -72,7 +72,7 @@ export default function LoginPage() {
             href="/signup"
             className="text-sm text-center text-brand hover:underline"
           >
-            No account ? Sign up
+            No account? Sign up
           </Link>
         </form>
       </div>

@@ -86,7 +86,7 @@ export default function SignupPage() {
             href="/login"
             className="text-sm text-center text-brand hover:underline"
           >
-            Already have an account ? Log in
+            Already have an account? Log in
           </Link>
         </form>
       </div>
