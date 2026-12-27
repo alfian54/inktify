@@ -117,7 +117,7 @@ export default function EditChapterPage() {
   return (
     <main className={wrapper}>
       <p className="text-sm text-ink/60">{story.title}</p>
-      <h1 className="mb-6 font-serif text-3xl text-ink">Edit chapter</h1>
+      <h1 className="mt-1 mb-6 font-serif text-3xl text-ink">Edit chapter</h1>
       {saved && <p className="mb-4 text-sm text-green-700">Changes saved.</p>}
       <ChapterEditor
         key={chapter._id}
