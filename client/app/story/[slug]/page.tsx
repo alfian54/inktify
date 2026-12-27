@@ -3,6 +3,7 @@ import { api } from "@/lib/api";
 import type { StoryDetail, Chapter } from "@/lib/types";
 import { statusStyles } from "@/lib/styles";
 import Link from "next/link";
+import LinkPending from "@/components/LinkPending";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -77,14 +78,22 @@ export default async function StoryPage({ params }: Props) {
             <li key={chapter._id}>
               <Link
                 href={`/story/${slug}/chapter/${chapter._id}`}
-                className="flex items-center justify-between border-b border-line py-3 hover:bg-sand/60"
+                className="group relative flex items-center justify-between gap-4 border-b border-line px-2 py-3 transition hover:bg-sand/60 active:bg-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-                <span className="text-ink">{chapter.title}</span>
-                {chapter.publishedAt && (
-                  <span className="text-sm text-ink/60">
-                    {formatDate(chapter.publishedAt)}
+                <span className="text-ink group-hover:text-brand">
+                  {chapter.title}
+                </span>
+                <span className="flex items-center gap-3">
+                  {chapter.publishedAt && (
+                    <span className="text-sm text-ink/60">
+                      {formatDate(chapter.publishedAt)}
+                    </span>
+                  )}
+                  <span className="text-ink/30 transition group-hover:text-brand motion-safe:group-hover:translate-x-1">
+                    →
                   </span>
-                )}
+                </span>
+                <LinkPending />
               </Link>
             </li>
           ))}

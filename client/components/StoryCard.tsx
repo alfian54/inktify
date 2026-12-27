@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { statusStyles } from "@/lib/styles";
+import LinkPending from "@/components/LinkPending";
 import type { Story } from "@/lib/types";
 
 export default function StoryCard({ story }: { story: Story }) {
@@ -8,7 +9,7 @@ export default function StoryCard({ story }: { story: Story }) {
   return (
     <Link
       href={`/story/${story.slug}`}
-      className="flex h-full flex-col rounded-xl border border-line bg-white p-5 transition hover:shadow-md"
+      className="relative flex h-full flex-col rounded-xl border border-line bg-white p-5 transition duration-150 hover:border-accent hover:shadow-md active:shadow-sm motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 motion-safe:active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       <div className="flex items-center justify-between">
         {story.genre ? (
@@ -31,6 +32,7 @@ export default function StoryCard({ story }: { story: Story }) {
       <div className="border-t border-line pt-3 text-sm text-ink/60">
         {story.chapterCount} {chapterLabel}
       </div>
+      <LinkPending className="rounded-xl" />
     </Link>
   );
 }
