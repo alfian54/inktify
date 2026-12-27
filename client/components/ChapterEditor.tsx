@@ -126,11 +126,14 @@ export default function ChapterEditor({ chapter, backHref, onSave }: Props) {
   const [title, setTitle] = useState(chapter?.title ?? "");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState<Chapter["status"] | null>(null);
+  const [words, setWords] = useState(0);
 
   const editor = useEditor({
     extensions,
     content: chapter?.content ?? "",
     immediatelyRender: false, // avoids a hydration mismatch with Next's server rendering
+    onCreate: ({ editor }) => setWords(countWords(editor.getText())),
+    onUpdate: ({ editor }) => setWords(countWords(editor.getText())),
     editorProps: {
       attributes: {
         // same classes as the reader page, so authors see what readers will see
@@ -138,13 +141,6 @@ export default function ChapterEditor({ chapter, backHref, onSave }: Props) {
           "chapter-content min-h-[400px] font-serif text-lg leading-8 text-ink focus:outline-none",
       },
     },
-  });
-
-  const stats = useEditorState({
-    editor,
-    selector: ({ editor }) => ({
-      words: editor ? countWords(editor.getText()) : 0,
-    }),
   });
 
   const isPublished = chapter?.status === "published";
@@ -184,7 +180,7 @@ export default function ChapterEditor({ chapter, backHref, onSave }: Props) {
               {chapter.status}
             </span>
           )}
-          <span className="text-sm text-ink/60">{stats?.words ?? 0} words</span>
+          <span className="text-sm text-ink/60">{words} words</span>
         </div>
       </div>
 
