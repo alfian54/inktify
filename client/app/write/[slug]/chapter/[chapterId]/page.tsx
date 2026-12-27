@@ -22,6 +22,7 @@ export default function EditChapterPage() {
   const [fetching, setFetching] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [saved, setSaved] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
 
   useEffect(() => {
     if (!loading && !user) router.replace("/login");
@@ -99,6 +100,20 @@ export default function EditChapterPage() {
     }
   };
 
+  const handleDelete = async () => {
+    const ok = window.confirm(
+      `Delete "${chapter.title}"? This can't be undone.`,
+    );
+    if (!ok) return;
+    setDeleteError("");
+    try {
+      await api(`/chapter/${chapterId}`, { method: "DELETE" });
+      router.push(`/write/${slug}`);
+    } catch (err) {
+      setDeleteError(err instanceof Error ? err.message : "Could not delete");
+    }
+  };
+
   return (
     <main className={wrapper}>
       <p className="text-sm text-ink/60">{story.title}</p>
@@ -110,6 +125,24 @@ export default function EditChapterPage() {
         backHref={`/write/${slug}`}
         onSave={handleSave}
       />
+      <div className="mt-16 rounded-xl border border-red-200 p-5">
+        <h2 className="font-medium text-red-800">Danger zone</h2>
+        <p className="mt-1 text-sm text-ink/70">
+          {chapter.status === "published"
+            ? "This chapter is published. Deleting it removes it for readers too."
+            : "Deleting a chapter can't be undone."}
+        </p>
+        {deleteError && (
+          <p className="mt-2 text-sm text-red-700">{deleteError}</p>
+        )}
+        <button
+          type="button"
+          onClick={handleDelete}
+          className="mt-3 rounded-lg border border-red-300 px-4 py-2 text-sm text-red-700 hover:bg-red-50"
+        >
+          Delete chapter
+        </button>
+      </div>
     </main>
   );
 }

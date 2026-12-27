@@ -144,7 +144,6 @@ export default function ChapterEditor({ chapter, backHref, onSave }: Props) {
     editor,
     selector: ({ editor }) => ({
       words: editor ? countWords(editor.getText()) : 0,
-      empty: editor ? editor.isEmpty : true,
     }),
   });
 
